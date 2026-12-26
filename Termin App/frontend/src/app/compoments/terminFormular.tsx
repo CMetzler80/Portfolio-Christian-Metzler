@@ -19,7 +19,7 @@ type Props = {
 
 const Formular = ({ onClose, onSave }: Props) => {
 
-    
+
     // States für die Formularfelder
     const [title, setTitle] = useState("");
     const [start, setStart] = useState("");
@@ -28,8 +28,7 @@ const Formular = ({ onClose, onSave }: Props) => {
     //Function to handle form submission
     const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault(); // 1. Neuladen verhindern
-        console.log('Formular wurde abgeschickt!'); // 2. Daten verarbeiten
-        onClose(); // 4. Callback-Funktion aufrufen, um den Zustand in der übergeordneten Komponente zu aktualisieren
+
 
         const neuerTermin: Termin = {
             id: crypto.randomUUID(),
@@ -38,10 +37,11 @@ const Formular = ({ onClose, onSave }: Props) => {
             end: end,
         };
 
-        onSave(neuerTermin); // Termin nach oben melden in d
+        onSave(neuerTermin); // Termin nach oben melden
         onClose();           // Formular schließen
+        console.log('Formular wurde abgeschickt!');
     };
-        
+
 
     const styles: Record<string, React.CSSProperties> = {
         overlay: {
@@ -62,35 +62,63 @@ const Formular = ({ onClose, onSave }: Props) => {
             gap: 12,
             width: 320,
         },
+        input: {
+            padding: 8,
+            borderRadius: 8,
+            border: "1px solid black",
+            textAlign: "center",
+        },
+        submitButton: {
+            padding: 8,
+            borderRadius: 8,
+            border: "1px solid black",
+            background: "lightgray",
+            color: "black",
+            cursor: "pointer",
+        },
+        label: {
+            justifyItems: "center",
+        },
     };
 
     return (
         <div style={styles.overlay}>
-           
             <form style={styles.modal} onSubmit={handleSubmit}>
-                <h2>Neuen Termin erstellen</h2>
-                <input type="text"
-                    placeholder="Termin"
-                    value={title}
-                    required
-                    onChange={(e) => setTitle(e.target.value)}
-                />
+                <h2 style={{textAlign: "center"}} ><b>Neuen Termin erstellen</b></h2>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                    <label style={styles.label} htmlFor="Termin">Termin</label>
+                    <input type="text"
+                        style={styles.input}
+                        name="Termin"
+                        placeholder="Termin"
+                        value={title}
+                        required
+                        onChange={(e) => setTitle(e.target.value)}
+                    />
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                    <label style={styles.label} htmlFor="Termin Anfang">Anfang</label>
+                    <input type="datetime-local"
+                        name="Termin Anfang"
+                        style={styles.input}
+                        value={start}
+                        onChange={(e) => setStart(e.target.value)}
+                        required
+                    />
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
+                    <label style={styles.label} htmlFor="Ende">Ende</label>
+                    <input type="datetime-local"
+                        style={styles.input}
+                        name="Ende"
+                        value={end}
+                        onChange={(e) => setEnd(e.target.value)}
+                        required
+                    />
+                </div>
 
-                <input type="datetime-local"
-                    placeholder="Termin Anfang"
-                    value={start}
-                    onChange={(e) => setStart(e.target.value)}
-                    required
-                />
-
-                <input type="datetime-local"
-                    placeholder="Termin Ende"
-                    value={end}
-                    onChange={(e) => setEnd(e.target.value)}
-                    required
-                />
-
-                <button type="submit">Termin erstellen</button>
+                <button type="button" onClick={onClose} style={styles.submitButton}>Abbrechen</button>
+                <button type="submit" style={styles.submitButton}>Termin erstellen</button>
             </form>
         </div>
     );

@@ -46,6 +46,7 @@ const Calendar = () => {
     const buttons = {
         myCustomButton: {
             text: "neuer Termin",
+            // When the button is clicked, set istOffen to true to show the form
             click: () => setIstOffen(true),
         },
     }
@@ -66,6 +67,7 @@ const Calendar = () => {
                 />
 
                 {istOffen && <Formular 
+                                // State to manage the visibility of the form (false = hidden, true = visible)
                                 onClose={() => setIstOffen(false)}
                                 onSave={handleSave} />}
 
